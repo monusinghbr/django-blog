@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ blog.title }}{% endblock %}
+
+{% block content %}
+<article class="article-container">
+
+  <!-- Header -->
+  <header class="article-header">
+    <h1 class="article-title">{{ blog.title }}</h1>
+
+    <div class="article-meta">
+      <span>By <strong>{{ blog.author.username }}</strong></span>
+      <span>• {{ blog.created_at|date:"M d, Y" }}</span>
+    </div>
+  </header>
+
+  <!-- Cover Image -->
+  {% if blog.image %}
+    <div class="article-image-wrapper">
+      <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
+    </div>
+  {% endif %}
+
+  <!-- Content -->
+  <section class="article-content">
+    {{ blog.content|linebreaks }}
+  </section>
+
+  <!-- Actions (Owner only) -->
+  {% if user.is_authenticated and user == blog.author %}
+    <div class="article-top-actions">
+        <a href="{% url 'blog_update' blog.id %}" title="Edit">✏️</a>
+
+        <form method="post"
+            action="{% url 'blog_delete' blog.id %}"
+            onsubmit="return confirmDelete();">
+        {% csrf_token %}
+        <button type="submit" title="Delete">🗑️</button>
+        </form>
+    </div>
+    {% endif %}
+
+
+</article>
+
+
+{% endblock %}

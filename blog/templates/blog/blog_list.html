@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}All Blogs{% endblock %}
+
+{% block content %}
+<div class="blog-list-container">
+
+  <h1 class="page-title">All Blogs</h1>
+
+  {% if blogs %}
+    <div class="blog-grid">
+
+      {% for blog in blogs %}
+        <div class="blog-card">
+
+            {% if blog.image %}
+            <img src="{{ blog.image.url }}" alt="{{ blog.title }}" class="blog-card-img">
+            {% else %}
+            <div class="blog-card-img placeholder"></div>
+            {% endif %}
+
+            <!-- Action icons (ONLY for owner) -->
+            {% if user.is_authenticated and user == blog.author %}
+            <div class="blog-card-actions">
+                <a href="{% url 'blog_update' blog.id %}" title="Edit">✏️</a>
+
+                <form method="post"
+                    action="{% url 'blog_delete' blog.id %}"
+                    onsubmit="return confirmDelete();">
+                    {% csrf_token %}
+                    <button type="submit" title="Delete">🗑️</button>
+                </form>
+
+            </div>
+            {% endif %}
+
+            <div class="blog-card-body">
+            <h3 class="blog-card-title">
+                <a href="{% url 'blog_detail' blog.id %}">
+                {{ blog.title }}
+                </a>
+            </h3>
+
+            <p class="blog-card-excerpt">
+                {{ blog.content|truncatewords:20 }}
+            </p>
+
+            <div class="blog-card-footer">
+                <span>By {{ blog.author.username }}</span>
+                <span>{{ blog.created_at|date:"M d, Y" }}</span>
+            </div>
+            </div>
+
+        </div>
+        {% endfor %}
+
+
+    </div>
+  {% else %}
+    <p>No blogs published yet.</p>
+  {% endif %}
+
+</div>
+{% endblock %}

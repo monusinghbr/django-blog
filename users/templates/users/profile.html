@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+  <div class="profile-card">
+
+    <img src="{{ user.profile.avatar_url }}" class="profile-avatar">
+
+
+
+    <h2>{{ user.username }}</h2>
+    <p class="profile-email">{{ user.email }}</p>
+
+    {% if user.profile.bio %}
+      <p class="profile-bio">{{ user.profile.bio }}</p>
+    {% else %}
+      <p class="profile-bio muted">No bio added yet.</p>
+    {% endif %}
+
+    <div class="profile-actions">
+      <a href="{% url 'profile_edit' %}" class="btn-secondary">Edit Profile</a>
+      <a href="{% url 'blog_list' %}" class="btn-secondary">View Blogs</a>
+
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="btn-danger">Logout</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

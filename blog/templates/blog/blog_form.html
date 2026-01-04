@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}
+  {% if blog %}Edit Blog{% else %}Write New Blog{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="editor-container">
+
+  <div class="editor-card">
+
+    <h1 class="editor-title">
+      {% if blog %}Edit Blog{% else %}Create New Blog{% endif %}
+    </h1>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <!-- Title -->
+      <div class="form-group">
+        <label>Title</label>
+        <input
+          type="text"
+          name="title"
+          class="form-input"
+          placeholder="Enter blog title..."
+          value="{{ blog.title|default:'' }}"
+          required
+        >
+      </div>
+
+      <!-- Content -->
+      <div class="form-group">
+        <label>Content</label>
+        <textarea
+          name="content"
+          class="form-textarea"
+          placeholder="Start writing your story..."
+          required
+        >{{ blog.content|default:'' }}</textarea>
+      </div>
+
+      <!-- Image -->
+      <div class="form-group">
+        <label>Cover Image (optional)</label>
+        <input type="file" name="image" class="form-file" onchange="previewImage(event)">
+        <img id="imagePreview" class="image-preview" />
+      </div>
+
+      <!-- Actions -->
+      <div class="editor-actions">
+        <button type="submit" class="btn-primary">
+          {% if blog %}Update Blog{% else %}Publish Blog{% endif %}
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+function previewImage(event) {
+  const img = document.getElementById('imagePreview');
+  img.src = URL.createObjectURL(event.target.files[0]);
+  img.style.display = 'block';
+}
+</script>
+{% endblock %}
